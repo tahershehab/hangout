@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Shorouk ✨</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fff0f5;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* الخلفية الباهتة مالية الشاشة كلها */
+        .bg-watermark {
+            position: fixed;
+            top: -25%;
+            left: -25%;
+            width: 150%;
+            height: 150%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 18px;
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+            transform: rotate(-15deg);
+        }
+
+        .watermark-row {
+            display: flex;
+            gap: 24px;
+            white-space: nowrap;
+            justify-content: center;
+        }
+
+        .watermark-row:nth-child(even) {
+            margin-left: 90px;
+        }
+
+        .watermark-row span {
+            color: rgba(214, 51, 132, 0.11);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* الكارت الأساسي */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 40px 24px;
+            border-radius: 28px;
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            text-align: center;
+            max-width: 90%;
+            width: 410px;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 18px;
+        }
+
+        p.question {
+            font-size: 1.15rem;
+            color: #444;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .inline-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .strikethrough {
+            position: relative;
+            color: #999;
+            font-weight: 800;
+            padding: 0 3px;
+        }
+
+        .strikethrough::after {
+            content: '';
+            position: absolute;
+            left: -2px;
+            right: -2px;
+            top: 52%;
+            height: 3.5px;
+            background-color: #ff2a55;
+            transform: rotate(-8deg);
+            border-radius: 2px;
+        }
+
+        .note {
+            font-size: 0.82rem;
+            color: #ff2a55;
+            background: #fff0f3;
+            border: 1px solid #ffccd5;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            min-height: 50px;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #2ec4b6;
+            color: white;
+            box-shadow: 0 5px 15px rgba(46, 196, 182, 0.4);
+        }
+
+        #yesBtn:active {
+            transform: scale(0.95);
+        }
+
+        #noBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            position: relative;
+            z-index: 20;
+        }
+
+        /* شاشة النجاح */
+        #successScreen {
+            display: none;
+            padding: 45px 25px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            color: #d63384;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        #successScreen h2 {
+            font-family: 'Playfair Display', serif;
+            color: #1b9aaa;
+            font-size: 1.95rem;
+            line-height: 1.35;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الخلفية الباهتة -->
+    <div class="bg-watermark" id="watermark"></div>
+
+    <!-- الشاشة الأولى -->
+    <div class="card" id="questionScreen">
+        <h1>Hey Shrouk 🌸</h1>
+        <p class="question">
+            Will you go on a 
+            <span class="inline-group">
+                <span class="strikethrough">date</span>
+                <span class="note">(sorry, we're just friends)</span>
+            </span> 
+            with me?
+        </p>
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <!-- الشاشة التانية -->
+    <div class="card" id="successScreen">
+        <div class="badge">✨ Officially Locked In ✨</div>
+        <h2>You couldn't resist saying Yes! 😌</h2>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionScreen = document.getElementById('questionScreen');
+        const successScreen = document.getElementById('successScreen');
+        const watermark = document.getElementById('watermark');
+
+        for (let r = 0; r < 35; r++) {
+            const row = document.createElement('div');
+            row.className = 'watermark-row';
+            for (let c = 0; c < 8; c++) {
+                const span = document.createElement('span');
+                span.textContent = "The prettiest girl in the world ✨";
+                row.appendChild(span);
+            }
+            watermark.appendChild(row);
+        }
+
+        function moveButton() {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        yesBtn.addEventListener('click', () => {
+            questionScreen.style.display = 'none';
+            noBtn.style.display = 'none';
+            successScreen.style.display = 'block';
+            watermark.style.display = 'flex';
+        });
+    </script>
+</body>
+</html>
